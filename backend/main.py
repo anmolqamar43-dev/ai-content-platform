@@ -1,4 +1,4 @@
-
+import os
 import logging
 import re
 from datetime import datetime
@@ -17,7 +17,14 @@ load_dotenv()
 
 # Project root directory
 BASE_DIR = Path(__file__).resolve().parent.parent
-OUTPUT_DIR = BASE_DIR / "outputs"
+
+
+IS_VERCEL = os.getenv("VERCEL") == "1"
+
+if IS_VERCEL:
+    OUTPUT_DIR = Path("/tmp/outputs")
+else:
+    OUTPUT_DIR = BASE_DIR / "outputs"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
