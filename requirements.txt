@@ -1,0 +1,9 @@
+
+crewai
+crewai-tools
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pytest
+httpx

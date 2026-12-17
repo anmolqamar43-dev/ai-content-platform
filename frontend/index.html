@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ContentAI | AI Content Research Studio</title>
+
+    <meta name="description"
+          content="AI-powered multi-agent content research and generation platform.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <div>
+                <h2>ContentAI</h2>
+                <span>Research Studio</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#generator" class="nav-item">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Content Generator</span>
+            </a>
+
+            <a href="#agents" class="nav-item">
+                <i class="fa-solid fa-robot"></i>
+                <span>AI Agents</span>
+            </a>
+
+            <a href="#results" class="nav-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Generated Content</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-info">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong>Powered by CrewAI</strong>
+                    <p>Five AI agents working together.</p>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">AI</div>
+
+                <div>
+                    <strong>Content Creator</strong>
+                    <span>Workspace</span>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h1>AI Content Research Studio</h1>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    System Ready
+                </div>
+
+                <div class="top-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <span class="eyebrow">
+                    <i class="fa-solid fa-sparkles"></i>
+                    MULTI-AGENT AI PLATFORM
+                </span>
+
+                <h2>Create smarter content.<br>
+                    <span>Powered by AI collaboration.</span>
+                </h2>
+
+                <p>
+                    Research, plan, write, review and optimize
+                    your content with five specialized AI agents.
+                </p>
+            </div>
+
+            <div class="welcome-illustration">
+                <i class="fa-solid fa-brain"></i>
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+            </div>
+
+        </section>
+
+
+        <!-- GENERATOR -->
+        <section class="generator-section" id="generator">
+
+            <div class="section-heading">
+                <div>
+                    <h2><i class="fa-solid fa-wand-magic-sparkles"></i>
+                        Generate New Content</h2>
+
+                    <p>Enter your topic and let your AI team do the work.</p>
+                </div>
+
+                <span class="live-badge">
+                    <span class="status-dot"></span>
+                    AI READY
+                </span>
+            </div>
+
+
+            <form id="contentForm">
+
+                <div class="form-group">
+
+                    <label for="topic">
+                        Research Topic <span>*</span>
+                    </label>
+
+                    <textarea
+                        id="topic"
+                        placeholder="Example: Impact of Artificial Intelligence in Healthcare..."
+                        required
+                        minlength="3"
+                        maxlength="300"
+                    ></textarea>
+
+                    <div class="input-footer">
+                        <span>Be specific for better research results.</span>
+                        <span id="charCount">0 / 300</span>
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="audience">Target Audience</label>
+
+                        <select id="audience">
+
+                            <option value="General Readers">
+                                General Readers
+                            </option>
+
+                            <option value="Students">
+                                Students
+                            </option>
+
+                            <option value="Researchers">
+                                Researchers
+                            </option>
+
+                            <option value="Healthcare Professionals">
+                                Healthcare Professionals
+                            </option>
+
+                            <option value="Business Professionals">
+                                Business Professionals
+                            </option>
+
+                            <option value="Technology Experts">
+                                Technology Experts
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="tone">Writing Tone</label>
+
+                        <select id="tone">
+
+                            <option value="Professional">Professional</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Conversational">Conversational</option>
+                            <option value="Informative">Informative</option>
+                            <option value="Engaging">Engaging</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" id="generateBtn" class="generate-btn">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    <span>Generate Article</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- AGENTS SECTION -->
+        <section class="agents-section" id="agents">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Your AI Agent Team</h2>
+                    <p>Five specialized agents collaborating on your content.</p>
+                </div>
+
+                <span class="agent-count">05 AGENTS</span>
+
+            </div>
+
+
+            <div class="agent-grid">
+
+                <div class="agent-card" id="agent-research">
+
+                    <div class="agent-icon research-icon">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+
+                    <div class="agent-details">
+                        <h3>Research Agent</h3>
+                        <p>Collects information and key findings.</p>
+                        <span class="agent-status">Waiting</span>
+                    </div>
+
+                </div>
+
+
+                <div class="agent-card" id="agent-strategist">
+
+                    <div class="agent-icon strategy-icon">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+
+                    <div class="agent-details">
+                        <h3>Content Strategist</h3>
+                        <p>Plans article structure and audience.</p>
+                        <span class="agent-status">Waiting</span>
+                    </div>
+
+                </div>
+
+
+                <div class="agent-card" id="agent-writer">
+
+                    <div class="agent-icon writer-icon">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+
+                    <div class="agent-details">
+                        <h3>Content Writer</h3>
+                        <p>Writes the complete article.</p>
+                        <span class="agent-status">Waiting</span>
+                    </div>
+
+                </div>
+
+
+                <div class="agent-card" id="agent-editor">
+
+                    <div class="agent-icon editor-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div class="agent-details">
+                        <h3>Editor & Fact-Checker</h3>
+                        <p>Reviews quality and factual claims.</p>
+                        <span class="agent-status">Waiting</span>
+                    </div>
+
+                </div>
+
+
+                <div class="agent-card" id="agent-seo">
+
+                    <div class="agent-icon seo-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <div class="agent-details">
+                        <h3>SEO Agent</h3>
+                        <p>Optimizes search visibility.</p>
+                        <span class="agent-status">Waiting</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS -->
+        <section class="progress-section hidden" id="progressSection">
+
+            <div class="progress-header">
+
+                <div>
+                    <h2>Generating Your Content</h2>
+                    <p id="progressMessage">Initializing AI agents...</p>
+                </div>
+
+                <div class="progress-spinner"></div>
+
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <span id="progressPercent">0% Complete</span>
+
+        </section>
+
+
+        <!-- ERROR MESSAGE -->
+        <div class="error-message hidden" id="errorMessage" role="alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="errorText"></span>
+        </div>
+
+
+        <!-- RESULTS -->
+        <section class="results-section hidden" id="results">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Generated Content</h2>
+                    <p>Your AI team has completed its workflow.</p>
+                </div>
+
+                <span class="completed-badge">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Completed
+                </span>
+
+            </div>
+
+
+            <!-- RESULT TABS -->
+            <div class="result-tabs">
+
+                <button class="result-tab active" data-tab="article">
+                    Article
+                </button>
+
+                <button class="result-tab" data-tab="research">
+                    Research
+                </button>
+
+                <button class="result-tab" data-tab="strategy">
+                    Strategy
+                </button>
+
+                <button class="result-tab" data-tab="editing">
+                    Editing
+                </button>
+
+                <button class="result-tab" data-tab="seo">
+                    SEO
+                </button>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <div class="result-toolbar">
+
+                    <div>
+                        <i class="fa-solid fa-file-lines"></i>
+                        <strong id="resultTitle">Final Article</strong>
+                    </div>
+
+                    <button id="copyBtn" class="secondary-btn">
+                        <i class="fa-regular fa-copy"></i>
+                        Copy
+                    </button>
+
+                </div>
+
+
+                <article id="resultContent" class="result-content">
+                    Your generated content will appear here.
+                </article>
+
+            </div>
+
+
+            <div class="download-area">
+
+                <div>
+                    <h3>Ready to export?</h3>
+                    <p>Download your complete research and content report.</p>
+                </div>
+
+                <button id="downloadBtn" class="download-btn">
+                    <i class="fa-solid fa-download"></i>
+                    Download Report
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                © 2026 ContentAI Studio.
+                Powered by CrewAI and Gemini.
+            </p>
+
+            <span>
+                Research <i class="fa-solid fa-heart"></i> Create <i class="fa-solid fa-heart"></i> Optimize
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
